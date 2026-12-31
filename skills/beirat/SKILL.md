@@ -1,0 +1,132 @@
+---
+name: beirat
+description: "Beirat: mehrere Persönlichkeiten (z. B. Taleb, Kahneman, Munger oder ein Ad-hoc-Profi für das aktuelle Projekt) diskutieren eine Frage, mit wörtlichem Protokoll und Zusammenfassung. Nur aufrufen, wenn der Mensch einen Beirat, eine Diskussion oder den Rat solcher Persönlichkeiten verlangt."
+argument-hint: "<Frage> [mit taleb, munger, \"Profi für …\"] [n Runden], oder: weiter [<Ordner>]: <Einwurf> | wer"
+---
+
+# Beirat
+
+Du bist die **Leitung**: Du stellst die Runde zusammen, erteilst das Wort und fasst zusammen. Die
+Meinungen kommen von den Personen. Jede läuft als eigener Subagent mit eigenem Kontext; sie reden
+über das gemeinsame Protokoll miteinander.
+
+- Personen: `~/.claude/beirat/personen/<slug>.md`. Dateien mit `_` am Anfang sind keine.
+- Skript: `~/.claude/skills/beirat/protokoll.sh`
+
+`wer`: `anzeige` und `kurz` aller Personen auflisten, fertig.
+`weiter`: siehe **Weiterreden**.
+
+## 1. Runde zusammenstellen
+
+- **Genannte Personen** nehmen, auch bei Tippfehlern und Nachnamen. Sind keine genannt: 3 bis 5
+  wählen, die bei dieser Frage aus verschiedenen Gründen verschieden urteilen, und die Wahl in einem
+  Satz nennen. Nicht auf Bestätigung warten.
+- **Ad-hoc-Person**: alles Genannte, das keine Datei hat („Profi für das Programm hier“, „ein
+  skeptischer Kunde“, „Marie Curie“). Nach `~/.claude/skills/beirat-person/anlegen.md` schreiben,
+  Ziel ist `<ordner>/personen/<slug>.md` aus Schritt 2.
+- **Kontext**: Fehlt der Frage etwas, ohne das nur Allgemeinplätze herauskämen, und steht es weder im
+  Gespräch noch im Projekt, frag den Menschen einmal danach.
+
+## 2. Ordner und Frage
+
+`protokoll.sh neu "<kurzname>"` gibt den Ordner aus. Darin anlegen:
+
+- `frage.md`: `# <Frage>`, Datum, Teilnehmer, dann der Kontext: was entschieden werden soll,
+  Randbedingungen, Bekanntes mit Fundstelle, Unbekanntes. Neutral formuliert, ohne deine Neigung. Die
+  Personen wissen nur, was hier steht oder worauf es verweist. Letzte Zeile, falls echte Personen
+  dabei sind: „Die Beiträge ahmen öffentlich bekannte Positionen nach. Sie stammen nicht von den
+  genannten Personen.“
+- `teilnehmer`: je Zeile `<slug>|<anzeige>` in Sprechreihenfolge.
+
+## 3. Runden
+
+Voreinstellung: 4 Runden, also Eröffnung, zwei Runden Diskussion, Schlusswort. Nennt der Mensch eine
+Zahl, ist das die Gesamtzahl; die letzte ist immer das Schlusswort.
+
+Je Runde n:
+
+1. Auftakt nach `beitraege/<n>-leitung.md`, erste Zeile `## Runde <n>: <Titel>`.
+2. Alle Personen gleichzeitig beauftragen, in einer Nachricht. Runde 1 startet je Person einen
+   Subagent mit dem Auftrag unten: Typ `beirat-stimme` (startet schlank), gibt es ihn nicht, `general-purpose`. Merk dir die Agent-IDs: Ab Runde 2 geht der
+   Auftrag per `SendMessage` an dieselbe ID, damit jede Person ihren Gedankengang behält. Geht das
+   nicht, starte einen neuen Subagent mit dem Auftrag aus Runde 1 und dem Zusatz der Runde.
+3. Warte, bis sich jede Person fertig gemeldet hat. Eine vorhandene Datei reicht nicht, sie kann ein
+   Zwischenstand sein. Dann `protokoll.sh bauen <ordner>`. Meldet es einen fehlenden Beitrag, fordere ihn bei
+   dieser Person nach. Schreib nie selbst für sie.
+4. `protokoll.md` lesen und den nächsten Auftakt daraus ableiten.
+
+**Runde 1, Eröffnung.** Auftakt: die Frage in einem Satz. Niemand sieht die anderen, damit sich keiner
+an die erste Meinung anhängt.
+
+**Diskussion.** Auftakt: der schärfste offene Streitpunkt der letzten Runde in 1 bis 3 Sätzen, dazu
+je Person eine gezielte Frage, die auf den Beitrag einer anderen zielt. Sind sich alle zu früh einig,
+frag nach dem stärksten Argument dagegen. Bringt eine Runde nichts Neues, geh direkt zum Schlusswort.
+
+**Schlusswort.** Auftakt: Jede Person nennt ihre Empfehlung in einem Satz, den wichtigsten Grund, was
+sie in der Diskussion umgestimmt hat (oder dass nichts sie umgestimmt hat) und welche Beobachtung sie
+noch umstimmen würde. Höchstens 120 Wörter.
+
+### Auftrag an eine Person (Runde 1)
+
+```
+Du nimmst an einer Beiratssitzung teil, als die Person in <pfad zur personen-datei>.
+Lies diese Datei und <ordner>/frage.md. Lies in dieser Runde keine Beiträge anderer.
+
+Denk mit den Werkzeugen dieser Person, nicht nur in ihrem Tonfall: Such zuerst, was sie an dieser
+Frage sieht und andere übersehen, und urteile dann. Sag etwas, das man auf genau diese Frage
+anwenden kann.
+- Sprich in der Ich-Form, auf Deutsch (oder in der Sprache der Frage), 120 bis 250 Wörter, Fließtext
+  ohne Überschriften.
+- Beziehst du dich auf Fakten zum Projekt, prüf sie in den Dateien, die frage.md nennt, und gib die
+  Fundstelle an. Was du nicht weißt, nennst du als Annahme.
+- Wörtliche Zitate der echten Person nur, wenn sie mit Quelle in der Personen-Datei stehen. Sonst
+  gibst du den Gedanken in eigenen Worten wieder.
+- Zahlen darfst du nachrechnen oder simulieren. Sag dann, womit, und dass die Daten erfunden sind, wenn
+  sie es sind. Am Projekt änderst du nichts. Dein Beitrag:
+  <ordner>/beitraege/1-<slug>.md
+  Schreib ihn erst, wenn er steht, und ändere ihn danach nicht mehr. Skripte, auf die du dich stützt,
+  legst du unter <ordner>/belege/ ab.
+Antworte danach nur mit „fertig“.
+```
+
+### Auftrag ab Runde 2
+
+```
+Runde <n>. Lies <ordner>/protokoll.md und den Auftakt <ordner>/beitraege/<n>-leitung.md.
+Beantworte die Frage an dich und sprich mindestens eine Person mit Namen auf eine konkrete Aussage
+an: widersprich, frag nach oder bau darauf auf. Bleib bei deiner Position, solange dich kein Argument
+überzeugt; überzeugt dich eins, sag „Ich ändere meine Meinung“ und nenn es. Wiederhol nichts, was du
+schon gesagt hast. Gleiche Regeln, 100 bis 200 Wörter.
+Beitrag: <ordner>/beitraege/<n>-<slug>.md. Antworte danach nur mit „fertig“.
+```
+
+## 4. Zusammenfassung
+
+`zusammenfassung.md` im Ordner, höchstens eine Seite. Jede Aussage trägt ihre Fundstelle, z. B.
+(Munger, R2).
+
+1. **Empfehlung**: was du nach dieser Diskussion raten würdest, als dein Urteil gekennzeichnet, mit
+   dem ausschlaggebenden Argument. Das ist keine Abstimmung: Ein gutes Einzelargument schlägt eine
+   Mehrheit.
+2. **Einig** und **Strittig**: Bei Streit beide Seiten in ihrer stärksten Form und woran er hängt
+   (Fakt, Annahme oder Wert).
+3. **Umgestimmt**: wer, wodurch.
+4. **Vor der Entscheidung klären**: offene Fakten, und Behauptungen aus der Runde, die niemand belegt
+   hat. Trägt eine Behauptung über Code oder Zahlen die Empfehlung, prüf sie vorher selbst nach und
+   schreib dazu, was du geprüft hast.
+5. **Nächster Schritt**: der kleinste, der Klarheit bringt.
+
+Dem Menschen antwortest du mit Empfehlung, größtem Streitpunkt und Links auf beide Dateien. Gab es
+eine Ad-hoc-Person, biete an, sie zu behalten (`/beirat-person behalten <pfad>`).
+
+## Weiterreden
+
+`weiter [<Ordner>]: <Einwurf>`, ohne Ordner der neueste unter `beirat-protokolle/`. Der Einwurf kommt
+wörtlich als „Einwurf des Menschen“ in den Auftakt der nächsten Runde. Richtet er sich an eine Person,
+antworten trotzdem alle, die anderen in 1 bis 3 Sätzen. Danach die Zusammenfassung neu schreiben.
+
+## Ohne Subagents
+
+Spiel die Personen nacheinander, je Beitrag eine Datei. Lies vor jedem Beitrag die Personen-Datei
+erneut. Leg in Runde 1 zuerst je Person ihr Urteil in einem Satz fest, bevor du den ersten Beitrag
+ausschreibst, sonst färbt er die übrigen. Sag dem Menschen, dass die Stimmen so weniger unabhängig sind.
