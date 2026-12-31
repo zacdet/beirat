@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Legt den Ordner einer Beiratssitzung an und baut aus den Beiträgen das wörtliche Protokoll.
 #   protokoll.sh neu <kurzname>        legt beirat-protokolle/<datum>-<kurzname>/ an, gibt den Pfad aus
-#   protokoll.sh bauen <ordner>        baut protokoll.md neu; Fehler, wenn ein Beitrag fehlt
+#   protokoll.sh bauen <ordner>        baut protokoll.md neu; Fehler, wenn ein Beitrag fehlt;
+#                                      meldet Beiträge, die sich seit dem letzten Bauen geändert haben
 #
 # Im Ordner:  frage.md                    Frage und Kontext
 #             teilnehmer                  je Zeile: <slug>|<Anzeigename>
@@ -56,6 +57,15 @@ bauen() {
   printf '\n' >>"$ziel"
   chmod 644 "$ziel"
   mv "$ziel" "$ordner/protokoll.md"
+  # Wer einen schon gelesenen Beitrag nachträglich ändert, soll auffallen: Die anderen kennen den alten Stand.
+  if [ -f "$ordner/.stand" ]; then
+    (cd "$ordner" && cksum beitraege/*.md) | while read -r summe groesse datei; do
+      if grep -qF " $datei" "$ordner/.stand" && ! grep -qxF "$summe $groesse $datei" "$ordner/.stand"; then
+        echo "nachträglich geändert: $datei"
+      fi
+    done
+  fi
+  (cd "$ordner" && cksum beitraege/*.md) >"$ordner/.stand"
   echo "$ordner/protokoll.md ($((n - 1)) Runden)"
 }
 

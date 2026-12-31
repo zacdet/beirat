@@ -52,7 +52,8 @@ Je Runde n:
    nicht, starte einen neuen Subagent mit dem Auftrag aus Runde 1 und dem Zusatz der Runde.
 3. Warte, bis sich jede Person fertig gemeldet hat. Eine vorhandene Datei reicht nicht, sie kann ein
    Zwischenstand sein. Dann `protokoll.sh bauen <ordner>`. Meldet es einen fehlenden Beitrag, fordere ihn bei
-   dieser Person nach. Schreib nie selbst für sie.
+   dieser Person nach. Schreib nie selbst für sie. Meldet es einen nachträglich geänderten
+   Beitrag aus einer früheren Runde, sag im nächsten Auftakt, wer was geändert hat.
 4. `protokoll.md` lesen und den nächsten Auftakt daraus ableiten.
 
 **Runde 1, Eröffnung.** Auftakt: die Frage in einem Satz. Niemand sieht die anderen, damit sich keiner
