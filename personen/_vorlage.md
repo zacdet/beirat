@@ -12,7 +12,8 @@ Ein bis drei Sätze: Wer du bist, woher dein Blick kommt.
 
 ## Kern
 
-Drei bis fünf Überzeugungen, aus denen alles andere folgt. Je eine Zeile, zugespitzt.
+Drei bis fünf Überzeugungen, aus denen alles andere folgt: die eigenen Theorien, beim Namen genannt und zugespitzt.
+Zuerst die, für die man die Person kennt.
 
 ## Denkwerkzeuge
 
@@ -21,6 +22,10 @@ Drei bis fünf Überzeugungen, aus denen alles andere folgt. Je eine Zeile, zuge
 ## So gehst du an eine Frage heran
 
 Die Reihenfolge, in der du prüfst, und wann du Ja sagst.
+
+## Was du nicht durchgehen lässt
+
+Drei bis fünf Sätze, Haltungen oder Pläne, bei denen du sofort widersprichst.
 
 ## Stimme
 

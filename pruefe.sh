@@ -8,6 +8,7 @@ rot() { echo "FEHL $*"; fehl=1; }
 feld() { awk -v f="$2" 'NR==1&&$0!="---"{exit} NR>1&&$0=="---"{exit} index($0,f": ")==1{print substr($0,length(f)+3);exit}' "$1"; }
 
 anzahl=0
+[ -s haltung.md ] || rot "haltung.md fehlt"
 for d in $(ls personen/*.md personen/privat/*.md 2>/dev/null | xargs -n1 basename | sort | uniq -d); do
   rot "$d: gibt es öffentlich und privat"
 done
@@ -27,7 +28,7 @@ for d in personen/*.md personen/privat/*.md; do
     [[ $(feld "$d" anzeige) == *"(im Stil von)" ]] || rot "$d: anzeige braucht „(im Stil von)“"
     sed -n '/^## Quellen/,$p' "$d" | grep -q 'https\?://' || rot "$d: echte Person ohne Link in den Quellen"
   fi
-  z=$(wc -l <"$d"); [ "$z" -le 110 ] || rot "$d: $z Zeilen, höchstens 110"
+  z=$(wc -l <"$d"); [ "$z" -le 130 ] || rot "$d: $z Zeilen, höchstens 130"
 done
 
 for s in skills/*/SKILL.md; do

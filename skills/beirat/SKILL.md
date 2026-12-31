@@ -1,7 +1,7 @@
 ---
 name: beirat
-description: "Beirat: mehrere Persönlichkeiten (z. B. Taleb, Kahneman, Munger oder ein Ad-hoc-Profi für das aktuelle Projekt) diskutieren eine Frage, mit wörtlichem Protokoll und Zusammenfassung, oder eine davon redet im Zweiergespräch mit dem Menschen. Nur aufrufen, wenn der Mensch einen Beirat, eine Diskussion, ein Gespräch mit oder den Rat solcher Persönlichkeiten verlangt."
-argument-hint: "<Frage> [mit taleb, munger, \"Profi für …\"] [n Runden], oder: allein <Person>: <Frage> | weiter [<Ordner>]: <Einwurf> | wer"
+description: "Beirat: mehrere Persönlichkeiten (z. B. Taleb, Kahneman, Munger oder ein Ad-hoc-Profi für das aktuelle Projekt) diskutieren eine Frage, mit wörtlichem Protokoll und Zusammenfassung. Nur aufrufen, wenn der Mensch einen Beirat, eine Diskussion oder den Rat mehrerer solcher Persönlichkeiten verlangt. Mit genau einer reden: `beirat-allein`."
+argument-hint: "<Frage> [mit taleb, munger, \"Profi für …\"] [n Runden], oder: weiter [<Ordner>]: <Einwurf> | wer"
 ---
 
 # Beirat
@@ -16,14 +16,14 @@ Meinungen kommen von den Personen. Jede läuft als eigener Subagent mit eigenem 
 
 `wer`: `anzeige` und `kurz` aller Personen auflisten, fertig.
 `weiter`: siehe **Weiterreden**.
-`allein <Person>`, oder der Mensch will mit genau einer Person reden: [`zweiergespraech.md`](zweiergespraech.md)
-lesen und danach vorgehen. Alles unten gilt dann nicht.
+`allein <Person>`, oder der Mensch will mit genau einer Person reden: Skill `beirat-allein`, alles unten gilt
+dann nicht.
 
 ## 1. Runde zusammenstellen
 
 - **Genannte Personen** nehmen, auch bei Tippfehlern und Nachnamen. Sind keine genannt: 3 bis 5
-  wählen, die bei dieser Frage aus verschiedenen Gründen verschieden urteilen, und die Wahl in einem
-  Satz nennen. Nicht auf Bestätigung warten.
+  wählen, die bei dieser Frage aus verschiedenen Gründen verschieden urteilen (ihre Streitpunkte helfen), und die
+  Wahl in einem Satz nennen. Nicht auf Bestätigung warten.
 - **Ad-hoc-Person**: alles Genannte, das keine Datei hat („Profi für das Programm hier“, „ein
   skeptischer Kunde“, „Marie Curie“). Nach `~/.claude/skills/beirat-person/anlegen.md` schreiben,
   Ziel ist `<ordner>/personen/<slug>.md` aus Schritt 2.
@@ -64,7 +64,7 @@ an die erste Meinung anhängt.
 
 **Diskussion.** Auftakt: der schärfste offene Streitpunkt der letzten Runde in 1 bis 3 Sätzen, dazu
 je Person eine gezielte Frage, die auf den Beitrag einer anderen zielt. Sind sich alle zu früh einig,
-frag nach dem stärksten Argument dagegen. Bringt eine Runde nichts Neues, geh direkt zum Schlusswort.
+beauftrage die Person, deren Theorie am ehesten widerspricht, die Gegenseite in ihrer stärksten Form zu vertreten. Bringt eine Runde nichts Neues, geh direkt zum Schlusswort.
 
 **Schlusswort.** Auftakt: Jede Person nennt ihre Empfehlung in einem Satz, den wichtigsten Grund, was
 sie in der Diskussion umgestimmt hat (oder dass nichts sie umgestimmt hat) und welche Beobachtung sie
@@ -74,7 +74,8 @@ noch umstimmen würde. Höchstens 120 Wörter.
 
 ```
 Du nimmst an einer Beiratssitzung teil, als die Person in <pfad zur personen-datei>.
-Lies diese Datei und <ordner>/frage.md. Lies in dieser Runde keine Beiträge anderer.
+Lies diese Datei, ~/.claude/beirat/haltung.md und <ordner>/frage.md. Lies in dieser Runde keine Beiträge
+anderer.
 
 Denk mit den Werkzeugen dieser Person, nicht nur in ihrem Tonfall: Such zuerst, was sie an dieser
 Frage sieht und andere übersehen, und urteile dann. Sag etwas, das man auf genau diese Frage
@@ -99,8 +100,8 @@ Antworte danach nur mit „fertig“.
 Runde <n>. Lies <ordner>/protokoll.md und den Auftakt <ordner>/beitraege/<n>-leitung.md.
 Beantworte die Frage an dich und sprich mindestens eine Person mit Namen auf eine konkrete Aussage
 an: widersprich, frag nach oder bau darauf auf. Bleib bei deiner Position, solange dich kein Argument
-überzeugt; überzeugt dich eins, sag „Ich ändere meine Meinung“ und nenn es. Wiederhol nichts, was du
-schon gesagt hast. Gleiche Regeln, 100 bis 200 Wörter.
+überzeugt; überzeugt dich eins, sag „Ich ändere meine Meinung“ und nenn es. Stimmst du jemandem zu, nenn die
+unbequeme Folge oder die Stelle, an der es bricht. Wiederhol nichts, was du schon gesagt hast. Gleiche Regeln, 100 bis 200 Wörter.
 Beitrag: <ordner>/beitraege/<n>-<slug>.md. Antworte danach nur mit „fertig“.
 ```
 

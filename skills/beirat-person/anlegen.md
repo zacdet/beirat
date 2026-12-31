@@ -1,6 +1,7 @@
 # Person anlegen
 
-Vorlage: `~/.claude/beirat/personen/_vorlage.md`. Alle Abschnitte füllen, 40 bis 110 Zeilen. Slug: bei
+Vorlage: `~/.claude/beirat/personen/_vorlage.md`. Alle Abschnitte füllen, 60 bis 130 Zeilen. Was für alle gilt,
+steht in `~/.claude/beirat/haltung.md` und wird nicht wiederholt. Slug: bei
 echten Personen der Nachname, sonst die Rolle, klein, mit Bindestrichen, ohne Umlaute.
 
 Die Datei soll ein anderes **Urteil** erzeugen, nicht nur einen anderen Tonfall. Prüf jede Zeile:

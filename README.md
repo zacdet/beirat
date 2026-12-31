@@ -7,7 +7,7 @@ one-page summary.
 ```
 /beirat Should we rewrite the importer now? with taleb, munger, "an expert for this codebase"
 /beirat weiter: And if we only had two weeks?     # continue the last discussion
-/beirat allein taleb: Should I sign this lease?    # one-to-one, just keep typing, "ende" to stop
+/beirat-allein taleb: Should I sign this lease?    # one-to-one, just keep typing, "ende" to stop
 /beirat wer                                        # list the personalities
 /beirat-person Marie Curie                         # add a personality
 /beirat-person behalten <path>                     # keep one that was made up on the spot
@@ -32,7 +32,9 @@ only gives in to arguments, not to insistence.
 
 ## Personalities
 
-One Markdown file each in `personen/`: convictions, thinking tools, voice, blind spots, sources. Private ones
+Taleb, Kahneman, Dobelli, Gigerenzer, Munger, Tetlock, Thorp, Gelman, Flyvbjerg, O'Neil, Popper and Rosling. One Markdown
+file each in `personen/`: theories, thinking tools, what they never let pass, voice, blind spots, sources. `haltung.md` holds
+the rule they all share: the strongest objection first, no praise as padding, and give in only to arguments. Private ones
 go to `personen/privat/`, which is ignored by Git.
 
 Real people are imitated from their published work ("im Stil von" = in the style of). The contributions are
