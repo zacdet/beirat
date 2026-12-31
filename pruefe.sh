@@ -35,7 +35,7 @@ for s in skills/*/SKILL.md; do
   [ -n "$(feld "$s" description)" ] || rot "$s: description fehlt"
 done
 while read -r s; do bash -n "$s" || rot "$s: Syntax"; done < <(find . -name '*.sh' -not -path './.git/*')
-for t in skills/*/test-*.sh; do bash "$t" || rot "$t"; done
+for t in test-*.sh skills/*/test-*.sh; do bash "$t" || rot "$t"; done
 
 if [ -f pruefe-privat.txt ]; then
   muster=$(grep -vE '^\s*(#|$)' pruefe-privat.txt | paste -sd'|' -)

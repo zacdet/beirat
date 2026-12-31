@@ -41,7 +41,9 @@ git clone https://github.com/zacdet/beirat ~/.claude/beirat
 bash ~/.claude/beirat/einrichten.sh
 ```
 
-Then start a new session. Check changes with `bash pruefe.sh`.
+Then start a new session. The script links the skills and adds a `SessionStart` hook to
+`~/.claude/settings.json` that pulls new personalities (`git pull --ff-only`) whenever a session starts. Offline, or
+if your own changes conflict, nothing happens. Needs `jq`. Check changes with `bash pruefe.sh`.
 
 ## Without Claude Code
 
