@@ -28,6 +28,7 @@ for d in personen/*.md personen/privat/*.md; do
     [[ $(feld "$d" anzeige) == *"(im Stil von)" ]] || rot "$d: anzeige braucht „(im Stil von)“"
     sed -n '/^## Quellen/,$p' "$d" | grep -q 'https\?://' || rot "$d: echte Person ohne Link in den Quellen"
   fi
+  [[ $d == personen/privat/* ]] || grep -qF "](personen/$slug.md)" README.md || rot "$d: Zeile in der Tabelle im README fehlt"
   z=$(wc -l <"$d"); [ "$z" -le 130 ] || rot "$d: $z Zeilen, höchstens 130"
 done
 

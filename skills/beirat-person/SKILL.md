@@ -20,13 +20,14 @@ Alles mit Kunden, Kollegen oder Firmeninternem gehört nach `privat/`.
 
 Danach:
 
-1. `bash ~/.claude/beirat/pruefe.sh`, bis es grün ist.
-2. **Probe**: Wähl eine Entscheidungsfrage aus einem Gebiet, das die Datei nicht nennt, und halte zuerst
+1. Öffentliche Person: Zeile in der Tabelle „Personalities“ im `README.md` (englisch) ergänzen oder anpassen.
+2. `bash ~/.claude/beirat/pruefe.sh`, bis es grün ist.
+3. **Probe**: Wähl eine Entscheidungsfrage aus einem Gebiet, das die Datei nicht nennt, und halte zuerst
    deine eigene Antwort in einem Satz fest. Dann beantwortet ein Subagent (Typ `beirat-stimme`) sie in
    höchstens 150 Wörtern und liest dafür nur die Datei. Bestanden ist sie, wenn mindestens zwei
    Denkwerkzeuge das Urteil sichtbar tragen und es anders ausfällt oder anders begründet ist als deins.
    Sonst Kern und Denkwerkzeuge schärfen, `pruefe.sh` und Probe einmal wiederholen. Fällt auch die
    zweite durch, zeig dem Menschen beide Antworten und frag, was fehlt. Ohne Subagents antwortest du
    selbst und sagst das dazu.
-3. Zeig dem Menschen die Probe-Antwort und den Link zur Datei.
-4. Private Person: fertig, nichts committen. Sonst im Beirats-Repo nur diese Datei committen. Pushen, wenn ein Remote eingerichtet ist.
+4. Zeig dem Menschen die Probe-Antwort und den Link zur Datei.
+5. Private Person: fertig, nichts committen. Sonst im Beirats-Repo nur diese Datei und das README committen. Pushen, wenn ein Remote eingerichtet ist.
