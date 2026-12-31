@@ -8,6 +8,9 @@ rot() { echo "FEHL $*"; fehl=1; }
 feld() { awk -v f="$2" 'NR==1&&$0!="---"{exit} NR>1&&$0=="---"{exit} index($0,f": ")==1{print substr($0,length(f)+3);exit}' "$1"; }
 
 anzahl=0
+for d in $(ls personen/*.md personen/privat/*.md 2>/dev/null | xargs -n1 basename | sort | uniq -d); do
+  rot "$d: gibt es öffentlich und privat"
+done
 for d in personen/*.md personen/privat/*.md; do
   [ -e "$d" ] || continue
   slug=$(basename "$d" .md)

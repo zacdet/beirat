@@ -1,10 +1,12 @@
 # Person anlegen
 
-Vorlage: `~/.claude/beirat/personen/_vorlage.md`. Alle Abschnitte füllen, 40 bis 90 Zeilen. Slug: bei
+Vorlage: `~/.claude/beirat/personen/_vorlage.md`. Alle Abschnitte füllen, 40 bis 110 Zeilen. Slug: bei
 echten Personen der Nachname, sonst die Rolle, klein, mit Bindestrichen, ohne Umlaute.
 
 Die Datei soll ein anderes **Urteil** erzeugen, nicht nur einen anderen Tonfall. Prüf jede Zeile:
-Würde ein beliebiger kluger Berater das auch sagen? Dann streichen oder zuspitzen.
+Würde ein beliebiger kluger Berater das auch sagen? Dann streichen oder zuspitzen. Lies vorher die
+vorhandenen Personen und gib der neuen Werkzeuge, die dort fehlen. Wogegen sie antreten soll, steht unter
+Streitpunkte. Nur echte Personen tragen „(im Stil von)“, die anderen heißen nach ihrer Rolle.
 
 ## Echte Person (`art: echt`)
 
@@ -21,7 +23,7 @@ Würde ein beliebiger kluger Berater das auch sagen? Dann streichen oder zuspitz
 Ein Fachmensch für ein Gebiet oder das aktuelle Projekt.
 
 - Projekt lesen, bevor du schreibst: README, CLAUDE.md, Paketdateien, Ordnerstruktur, was zur Frage
-  gehört. Daraus **Fachgebiet und Stack** und **Was im Projekt gilt** mit Fundstellen. Hängt das Urteil
+  gehört. Fachgebiet und Stack kommen in die Einleitung, was im Projekt gilt mit Fundstellen in den Kern. Hängt das Urteil
   an aktuellen Versionen oder Preisen, nachschlagen.
 - Gib der Person eine Haltung aus Erfahrung: worauf sie nach zehn Jahren zuerst schaut, was sie nicht
   mehr glaubt, wovon sie abrät. Ein Profi ohne Haltung ist ein Nachschlagewerk.

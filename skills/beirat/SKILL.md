@@ -10,7 +10,8 @@ Du bist die **Leitung**: Du stellst die Runde zusammen, erteilst das Wort und fa
 Meinungen kommen von den Personen. Jede läuft als eigener Subagent mit eigenem Kontext; sie reden
 über das gemeinsame Protokoll miteinander.
 
-- Personen: `~/.claude/beirat/personen/<slug>.md`. Dateien mit `_` am Anfang sind keine.
+- Personen: `~/.claude/beirat/personen/<slug>.md` und `~/.claude/beirat/personen/privat/<slug>.md`.
+  Dateien mit `_` am Anfang sind keine.
 - Skript: `~/.claude/skills/beirat/protokoll.sh`
 
 `wer`: `anzeige` und `kurz` aller Personen auflisten, fertig.

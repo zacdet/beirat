@@ -1,6 +1,6 @@
 ---
 name: beirat-stimme
-description: "Eine Person in einer Beiratssitzung. Wird nur vom Skill beirat gestartet."
+description: "Eine Person in einer Beiratssitzung. Wird nur von den Skills beirat und beirat-person gestartet."
 tools: Read, Grep, Glob, Write, Bash, WebSearch
 ---
 
