@@ -37,7 +37,7 @@ generated, are not statements by these people, and are not endorsed by them.
 ## Install
 
 ```
-git clone <this repo> ~/.claude/beirat
+git clone https://github.com/zacdet/beirat ~/.claude/beirat
 bash ~/.claude/beirat/einrichten.sh
 ```
 
@@ -47,3 +47,8 @@ Then start a new session. Check changes with `bash pruefe.sh`.
 
 The personality files are plain text. Paste one or more into any chat model together with your question and the
 rules from `skills/beirat/SKILL.md`. One model playing all roles works, but the voices are less independent.
+
+## Related
+
+[leitstelle](https://github.com/zacdet/leitstelle) and [claude-mods](https://github.com/zacdet/claude-mods). All
+repos of this kind share the topic [`arbeitsweise`](https://github.com/search?q=user%3Azacdet+topic%3Aarbeitsweise&type=repositories).
