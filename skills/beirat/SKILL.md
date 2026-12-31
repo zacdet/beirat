@@ -1,7 +1,7 @@
 ---
 name: beirat
-description: "Beirat: mehrere Persönlichkeiten (z. B. Taleb, Kahneman, Munger oder ein Ad-hoc-Profi für das aktuelle Projekt) diskutieren eine Frage, mit wörtlichem Protokoll und Zusammenfassung. Nur aufrufen, wenn der Mensch einen Beirat, eine Diskussion oder den Rat solcher Persönlichkeiten verlangt."
-argument-hint: "<Frage> [mit taleb, munger, \"Profi für …\"] [n Runden], oder: weiter [<Ordner>]: <Einwurf> | wer"
+description: "Beirat: mehrere Persönlichkeiten (z. B. Taleb, Kahneman, Munger oder ein Ad-hoc-Profi für das aktuelle Projekt) diskutieren eine Frage, mit wörtlichem Protokoll und Zusammenfassung, oder eine davon redet im Zweiergespräch mit dem Menschen. Nur aufrufen, wenn der Mensch einen Beirat, eine Diskussion, ein Gespräch mit oder den Rat solcher Persönlichkeiten verlangt."
+argument-hint: "<Frage> [mit taleb, munger, \"Profi für …\"] [n Runden], oder: allein <Person>: <Frage> | weiter [<Ordner>]: <Einwurf> | wer"
 ---
 
 # Beirat
@@ -16,6 +16,8 @@ Meinungen kommen von den Personen. Jede läuft als eigener Subagent mit eigenem 
 
 `wer`: `anzeige` und `kurz` aller Personen auflisten, fertig.
 `weiter`: siehe **Weiterreden**.
+`allein <Person>`, oder der Mensch will mit genau einer Person reden: [`zweiergespraech.md`](zweiergespraech.md)
+lesen und danach vorgehen. Alles unten gilt dann nicht.
 
 ## 1. Runde zusammenstellen
 

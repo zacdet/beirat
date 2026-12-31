@@ -7,6 +7,7 @@ one-page summary.
 ```
 /beirat Should we rewrite the importer now? with taleb, munger, "an expert for this codebase"
 /beirat weiter: And if we only had two weeks?     # continue the last discussion
+/beirat allein taleb: Should I sign this lease?    # one-to-one, just keep typing, "ende" to stop
 /beirat wer                                        # list the personalities
 /beirat-person Marie Curie                         # add a personality
 /beirat-person behalten <path>                     # keep one that was made up on the spot
@@ -25,6 +26,9 @@ The skills and personalities are written in German. The board answers in the lan
 Each contribution is written to its own file by the subagent. A script joins the files, so the transcript is
 verbatim. Everything lands in `beirat-protokolle/<date>-<name>/` in your current folder. In a Git repo that
 folder is hidden through `.git/info/exclude`.
+
+In a one-to-one talk there are no rounds and no subagents. Claude speaks as the personality right in the chat and
+only gives in to arguments, not to insistence.
 
 ## Personalities
 
