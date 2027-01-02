@@ -4,6 +4,9 @@ An advisory board (German: *Beirat*) for [Claude Code](https://code.claude.com).
 discuss your question, each in its own subagent with its own context. You get a verbatim transcript and a
 one-page summary.
 
+Think of a research house with bulls and bears: the point is not a compromise, but to see your problem from angles you
+had not considered and to know all the arguments. The decision stays with you.
+
 ```
 /beirat Should we rewrite the importer now? with taleb, munger, "an expert for this codebase"
 /beirat weiter: And if we only had two weeks?     # continue the last discussion
@@ -20,8 +23,10 @@ The skills and personalities are written in German. The board answers in the lan
 1. **Opening.** Everyone answers at the same time without seeing the others.
 2. **Discussion.** Everyone reads the transcript, answers a pointed question from the chair and has to
    address someone by name.
-3. **Closing.** One recommendation each, and what would change it.
-4. **Summary.** Agreement, open disputes, unproven claims, next step.
+3. **Closing.** Each gives a verdict from their own view, the best opposing argument they could not refute, and what would
+   change their mind.
+4. **Summary.** Every viewpoint, the strongest case for and against, what the dispute hinges on, new options that came up,
+   unproven claims. No vote and no averaged advice.
 
 Each contribution is written to its own file by the subagent. A script joins the files, so the transcript is
 verbatim. Everything lands in `beirat-protokolle/<date>-<name>/` in your current folder. In a Git repo that

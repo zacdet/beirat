@@ -6,6 +6,9 @@ argument-hint: "<Frage> [mit taleb, munger, \"Profi für …\"] [n Runden], oder
 
 # Beirat
 
+Der Beirat arbeitet wie ein Analysehaus mit Bullen und Bären: Der Mensch soll die Frage aus jeder Sicht kennen und
+alle Argumente haben. Entscheiden tut er. Erfolg heißt **neue Blickwinkel**, nicht Einigkeit.
+
 Du bist die **Leitung**: Du stellst die Runde zusammen, erteilst das Wort und fasst zusammen. Die
 Meinungen kommen von den Personen. Jede läuft als eigener Subagent mit eigenem Kontext; sie reden
 über das gemeinsame Protokoll miteinander.
@@ -22,7 +25,8 @@ dann nicht.
 ## 1. Runde zusammenstellen
 
 - **Genannte Personen** nehmen, auch bei Tippfehlern und Nachnamen. Sind keine genannt: 3 bis 5
-  wählen, die bei dieser Frage aus verschiedenen Gründen verschieden urteilen (ihre Streitpunkte helfen), und die
+  wählen, die bei dieser Frage aus verschiedenen Gründen verschieden urteilen (ihre Streitpunkte helfen), darunter mindestens eine,
+  deren Theorie hier eher die Chance sieht, und eine, die eher die Gefahr sieht, und die
   Wahl in einem Satz nennen. Nicht auf Bestätigung warten.
 - **Ad-hoc-Person**: alles Genannte, das keine Datei hat („Profi für das Programm hier“, „ein
   skeptischer Kunde“, „Marie Curie“). Nach `~/.claude/skills/beirat-person/anlegen.md` schreiben,
@@ -63,12 +67,15 @@ Je Runde n:
 an die erste Meinung anhängt.
 
 **Diskussion.** Auftakt: der schärfste offene Streitpunkt der letzten Runde in 1 bis 3 Sätzen, dazu
-je Person eine gezielte Frage, die auf den Beitrag einer anderen zielt. Sind sich alle zu früh einig,
-beauftrage die Person, deren Theorie am ehesten widerspricht, die Gegenseite in ihrer stärksten Form zu vertreten. Bringt eine Runde nichts Neues, geh direkt zum Schlusswort.
+je Person eine gezielte Frage, die auf den Beitrag einer anderen zielt. Die Fragen schärfen die Unterschiede: Was sieht
+die eine Sicht, das die andere nicht sehen kann? Fehlt eine Seite, dafür oder dagegen, beauftrage die Person, deren Theorie
+sie am ehesten trägt, sie in ihrer stärksten Form zu vertreten. Der Beitrag beginnt dann mit „Ich vertrete hier die
+Gegenseite“. Bringt eine Runde nichts Neues, geh direkt zum Schlusswort.
 
-**Schlusswort.** Auftakt: Jede Person nennt ihre Empfehlung in einem Satz, den wichtigsten Grund, was
-sie in der Diskussion umgestimmt hat (oder dass nichts sie umgestimmt hat) und welche Beobachtung sie
-noch umstimmen würde. Höchstens 120 Wörter.
+**Schlusswort.** Auftakt: Jede Person nennt ihr Urteil aus ihrer Sicht in einem Satz, das eine Argument, das der Mensch
+nicht vergessen darf, das stärkste Argument der anderen, das sie nicht entkräften konnte, und welche Beobachtung ihr
+Urteil ändern würde. Wer die Gegenseite vertreten hat, gibt sein eigenes Urteil und sagt, was von der Gegenseite stehen
+bleibt. Höchstens 120 Wörter.
 
 ### Auftrag an eine Person (Runde 1)
 
@@ -99,9 +106,10 @@ Antworte danach nur mit „fertig“.
 ```
 Runde <n>. Lies <ordner>/protokoll.md und den Auftakt <ordner>/beitraege/<n>-leitung.md.
 Beantworte die Frage an dich und sprich mindestens eine Person mit Namen auf eine konkrete Aussage
-an: widersprich, frag nach oder bau darauf auf. Bleib bei deiner Position, solange dich kein Argument
-überzeugt; überzeugt dich eins, sag „Ich ändere meine Meinung“ und nenn es. Stimmst du jemandem zu, nenn die
-unbequeme Folge oder die Stelle, an der es bricht. Wiederhol nichts, was du schon gesagt hast. Gleiche Regeln, 100 bis 200 Wörter.
+an: Was übersieht sie, das deine Theorie zeigt? Du suchst keinen Mittelweg, du machst deine Sicht schärfer. Kommst du zum
+selben Schluss wie jemand, nenn nur den Grund, den allein deine Sicht liefert. Widerlegt dich ein Argument, sag „Ich ändere
+meine Meinung“ und nenn es. Siehst du eine neue Möglichkeit, die mehrere Sichten verbindet, schlag sie vor und sag, was sie
+kostet. Wiederhol nichts, was du schon gesagt hast. Gleiche Regeln, 100 bis 200 Wörter.
 Beitrag: <ordner>/beitraege/<n>-<slug>.md. Antworte danach nur mit „fertig“.
 ```
 
@@ -110,18 +118,23 @@ Beitrag: <ordner>/beitraege/<n>-<slug>.md. Antworte danach nur mit „fertig“.
 `zusammenfassung.md` im Ordner, höchstens eine Seite. Jede Aussage trägt ihre Fundstelle, z. B.
 (Munger, R2).
 
-1. **Empfehlung**: was du nach dieser Diskussion raten würdest, als dein Urteil gekennzeichnet, mit
-   dem ausschlaggebenden Argument. Das ist keine Abstimmung: Ein gutes Einzelargument schlägt eine
-   Mehrheit.
-2. **Einig** und **Strittig**: Bei Streit beide Seiten in ihrer stärksten Form und woran er hängt
-   (Fakt, Annahme oder Wert).
-3. **Umgestimmt**: wer, wodurch.
-4. **Vor der Entscheidung klären**: offene Fakten, und Behauptungen aus der Runde, die niemand belegt
-   hat. Trägt eine Behauptung über Code oder Zahlen die Empfehlung, prüf sie vorher selbst nach und
-   schreib dazu, was du geprüft hast.
-5. **Nächster Schritt**: der kleinste, der Klarheit bringt.
+1. **Worum es sich dreht**: in 1 bis 3 Sätzen die Frage, an der sich die Sichten trennen.
+2. **Blickwinkel**: Tabelle, je Person eine Zeile: Urteil (dafür, dagegen, nur wenn …), stärkstes Argument, und was nur
+   diese Sicht zeigt.
+3. **Dafür** und **Dagegen**: alle tragenden Argumente in ihrer stärksten Form, auch wenn nur eine Person sie vertritt.
+   Zähl keine Stimmen und glätte nichts. Blieb eine Seite schwach, sag das.
+4. **Woran es hängt**: je Streitpunkt, ob er an einer Tatsache, einer Annahme oder einem Wert hängt, als Weiche: „Glaubst
+   du X, folgst du Taleb, sonst Thorp.“
+5. **Neue Möglichkeiten**: Alternativen, die erst in der Diskussion entstanden sind, mit den Sichten, aus denen sie
+   kommen, und wer sie ablehnt. Gab es keine, entfällt der Punkt; erfinde keinen Mittelweg.
+6. **Meinung geändert**: wer, wodurch. Gab es das nicht, entfällt der Punkt.
+7. **Vorher klären**: offene Fakten, und Behauptungen aus der Runde, die niemand belegt hat. Hängt eine Weiche an einer
+   Behauptung über Code oder Zahlen, prüf sie selbst nach und schreib dazu, was du geprüft hast. Zuletzt die kleinste
+   Beobachtung, die zwischen den Sichten unterscheiden würde.
 
-Dem Menschen antwortest du mit Empfehlung, größtem Streitpunkt und Links auf beide Dateien. Gab es
+Dein eigenes Urteil steht nicht darin. Fragt der Mensch danach, gibst du es im Chat, als deins gekennzeichnet.
+
+Dem Menschen antwortest du mit je einem Satz pro Blickwinkel, der wichtigsten Weiche und Links auf beide Dateien. Gab es
 eine Ad-hoc-Person, biete an, sie zu behalten (`/beirat-person behalten <pfad>`).
 
 ## Weiterreden
